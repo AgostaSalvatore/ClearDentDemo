@@ -3,7 +3,7 @@ import axios from 'axios'
 import Reveal from './Reveal'
 import { useAuth } from '../context/AuthContext'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT
 
 export default function Contact() {
   const { user } = useAuth()
@@ -23,9 +23,15 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (!FORMSPREE_ENDPOINT) {
+      setStatus('error')
+      return
+    }
     setStatus('sending')
     try {
-      await axios.post(`${API_URL}/api/contact`, form)
+      await axios.post(FORMSPREE_ENDPOINT, form, {
+        headers: { Accept: 'application/json' },
+      })
       setStatus('success')
       setForm(initialForm)
     } catch {

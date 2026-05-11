@@ -105,22 +105,14 @@ export default function Navbar() {
               </button>
             </>
           ) : (
-            <>
-              <Link to="/login"
-                className={`font-medium text-sm transition-colors hover:text-teal-500 ${
-                  scrolled ? 'text-gray-700 dark:text-gray-200' : 'text-white/90'
-                }`}>
-                Accedi
-              </Link>
-              <a href="#contatti"
-                className={`font-semibold text-sm px-6 py-2.5 rounded-full transition-all duration-300 ${
-                  scrolled
-                    ? 'bg-teal-500 text-white hover:bg-teal-600 shadow-md'
-                    : 'bg-white text-navy-600 hover:bg-teal-500 hover:text-white'
-                }`}>
-                Prenota Visita
-              </a>
-            </>
+            <a href="#contatti"
+              className={`font-semibold text-sm px-6 py-2.5 rounded-full transition-all duration-300 ${
+                scrolled
+                  ? 'bg-teal-500 text-white hover:bg-teal-600 shadow-md'
+                  : 'bg-white text-navy-600 hover:bg-teal-500 hover:text-white'
+              }`}>
+              Prenota Visita
+            </a>
           )}
         </div>
 
@@ -160,16 +152,10 @@ export default function Navbar() {
               </button>
             </>
           ) : (
-            <>
-              <Link to="/login" onClick={() => setMenuOpen(false)}
-                className="block py-2 text-gray-700 dark:text-gray-200 font-medium hover:text-teal-500">
-                Accedi
-              </Link>
-              <a href="#contatti" onClick={() => setMenuOpen(false)}
-                className="mt-3 btn-primary text-center block">
-                Prenota Visita
-              </a>
-            </>
+            <a href="#contatti" onClick={() => setMenuOpen(false)}
+              className="mt-3 btn-primary text-center block">
+              Prenota Visita
+            </a>
           )}
         </div>
       )}
